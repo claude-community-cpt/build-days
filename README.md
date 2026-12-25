@@ -1,6 +1,15 @@
 # claude-build-day
 
-One folder per build day. Each folder is self-contained (its own
-`CLAUDE.md`, prompts, demo HTML, and serving scripts).
+Everything from the Claude Cape Town build days.
 
-- [`fable5.1/`](fable5.1/) — Claude Fable 5.1 Build Day
+- [`demos/`](demos/): what people built. **Built something with us? Add it from
+  Claude Code:**
+
+  ```
+  /plugin install build-day --marketplace claude-community-cpt/build-days
+  /build-day:add-demo
+  ```
+
+- One folder per build day, for the hosts. Each is self-contained (its own
+  `CLAUDE.md`, prompts, demo HTML, and serving scripts).
+  - [`fable5.1/`](fable5.1/): Claude Fable 5.1 Build Day

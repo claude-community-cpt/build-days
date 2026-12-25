@@ -1,0 +1,14 @@
+{
+  "name": "claude-cape-town",
+  "description": "Claude Code helpers from the Claude Community in Cape Town",
+  "owner": {
+    "name": "Claude Community Cape Town"
+  },
+  "plugins": [
+    {
+      "name": "build-day",
+      "source": "./.claude/skills/add-demo",
+      "description": "Add what you built at a build day to the community's repository, with a pull request opened for you"
+    }
+  ]
+}

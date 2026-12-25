@@ -1,8 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "The shared preset sets updateNotScheduled to false, which also stops Renovate merging a green pull request outside the Monday window. Set back to the default here so updates merge once their checks pass.",
+  "description": "The shared preset sets updateNotScheduled to false, which also stops Renovate merging a green pull request outside the Monday window. Set back to the default here so updates merge once their checks pass. Demos belong to the people who made them, so their packages are left alone.",
   "extends": [
     "local>justanotherspy/renovate"
   ],
+  "ignorePaths": ["**/node_modules/**", "demos/**"],
   "updateNotScheduled": true
 }
