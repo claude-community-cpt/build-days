@@ -2,8 +2,9 @@
 
 Everything from the Claude Cape Town build days.
 
-- [`demos/`](demos/): what people built. **Built something with us? Add it from
-  Claude Code:**
+- [`demos/`](demos/): what people built, shown at
+  [claudecapetown.com/demos](https://claudecapetown.com/demos/). **Built something
+  with us? Share it from Claude Code:**
 
   ```
   /plugin install build-day --marketplace claude-community-cpt/build-days

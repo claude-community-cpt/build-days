@@ -8,7 +8,7 @@
     {
       "name": "build-day",
       "source": "./.claude/skills/add-demo",
-      "description": "Add what you built at a build day to the community's repository, with a pull request opened for you"
+      "description": "Share what you built at a build day: a safety check, then a pull request, your own GitHub Pages site or a zip for Discord"
     }
   ]
 }

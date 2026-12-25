@@ -1,9 +1,12 @@
-# Checks demos sent as pull requests: README, size and forgotten keys. It reads
-# the files and never runs a demo, so it is safe on pull requests from forks.
+# Checks demos sent as pull requests: README, screenshot, size, forgotten keys and
+# the maker's safety statement, and lists what a host should look at. It reads the
+# files and never runs a demo, so it is safe on pull requests from forks.
 name: Demos
 
 on:
   pull_request:
+    # "edited" runs it again when someone ticks the statement in the description.
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
@@ -17,10 +20,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2 # the merge and main, to see what this pull request changes
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - name: Test the checker
         run: node --test scripts/check-demos.test.mjs
       - name: Check the demos
-        run: node scripts/check-demos.mjs
+        run: node .claude/skills/add-demo/check-demos.mjs --changed
+        env:
+          FROM_FORK: ${{ github.event.pull_request.head.repo.fork }}
+          PR_BODY: ${{ github.event.pull_request.body }}

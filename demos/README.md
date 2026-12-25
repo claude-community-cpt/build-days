@@ -12,15 +12,23 @@ In Claude Code, in your project's folder:
 /build-day:add-demo
 ```
 
-Claude asks a few questions, writes the page for your demo, checks that no API
-key is left in it, and opens the pull request once you say yes. You need a free
-GitHub account. If you have cloned this repository, `/add-demo` works without
-installing anything.
+Claude asks about your idea, takes a screenshot, checks that the code is safe and
+holds no keys, and helps you share it in whichever way suits you:
+
+- **Here**, with a pull request it opens for you. You need a free GitHub account.
+- **On your own GitHub Pages**, so anyone can open it, with a card here too.
+- **As a zip for our Discord**, if you don't use GitHub.
+
+Merged demos get a place at [claudecapetown.com/demos](https://claudecapetown.com/demos/).
+If you have cloned this repository, `/add-demo` works without installing anything.
 
 You can also do it by hand: copy the layout of
 [Clawd's Fable](2026-09-12-claude-fable-build-day/clawds-fable/README.md) into
 `demos/<event>/<your-demo>/` and open a pull request. `<event>` is the last part
 of the event's address on [claudecapetown.com/events](https://claudecapetown.com/events/).
+You need a `README.md` that explains the idea in your own words, a picture of it
+working called `screenshot.jpg` (or `.png`, `.webp`), and the safety line ticked
+in the pull request.
 
 - Everything here is public. Leave out keys, private data and anything you
   would not post online. Any name you like is fine.
@@ -30,7 +38,16 @@ of the event's address on [claudecapetown.com/events](https://claudecapetown.com
 
 ## For hosts
 
-`node scripts/check-demos.mjs` runs on every pull request. It looks at the
-README, the size and forgotten keys, and never runs the code. It cannot catch
-everything, so read a demo before you merge it, and read the code before you
-run it on your own laptop.
+**A pull request.** Every one is checked for the README, the screenshot, the
+size, forgotten keys and the maker's safety statement. Open the check's summary
+to see what is worth a look, such as code that talks to the internet. Before you
+merge, look at the "Files changed" tab: a demo should only touch its own folder.
+
+**A zip from Discord.** Unpack it, but don't open it yet. In Claude Code say
+"check this demo", or run
+`node .claude/skills/add-demo/check-demos.mjs --one <folder>`. A demo made with
+the skill is one `index.html` with a line at the top that stops it loading or
+sending anything, so it opens with a double click.
+
+The check reads files and never runs them. It can miss things, so read a demo's
+code before you open it on your own laptop.
